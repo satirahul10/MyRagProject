@@ -1,0 +1,21 @@
+text
+What is the difference between a Python list and a tuple?
+How do Python functions help organize reusable code?
+What is the purpose of type hints in Python?
+How does a Pydantic BaseModel validate incoming data?
+What is asynchronous programming and why is it useful for I/O-bound tasks?
+How does asyncio.gather execute multiple asynchronous tasks?
+What is an API and how does a Python application communicate with one?
+What are tokens in the context of large language models?
+What is an embedding and how does it represent text numerically?
+How does a vector database help retrieve semantically similar documents?
+Why does a RAG system split documents into smaller chunks?
+What is retrieval-augmented generation in one sentence?
+Name three real-world uses of vector databases.
+Why might an LLM produce confident but incorrect answers?
+What is the difference between a chatbot and an agent?
+List three common chunking strategies for documents.
+Why do we use exponential backoff for retries?
+What is the role of a system prompt?
+What is the purpose of a .env file?
+What is the difference between batching and streaming?

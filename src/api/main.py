@@ -5,12 +5,14 @@ Try it in a browser:         http://localhost:8000/docs
 """
 import asyncio
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
+from collections import Counter
 
 from src.pipeline import pipeline
 from src.pipeline.models import Question as PipelineQuestion
+
 
 
 class Question(BaseModel):
@@ -61,3 +63,34 @@ async def ask(q: Question):
     """The answer as a text stream. Errors are raised before the stream starts."""
     a = await answer(q)
     return StreamingResponse(words(a.text), media_type="text/plain")
+
+
+# ============================================================
+# WEEK 3 - DAY 2
+# PRACTICE: REQUEST METRICS
+#
+# Purpose:
+# Count incoming requests by endpoint and expose the totals.
+#
+# Concepts:
+#   1. Counter stores endpoint request counts.
+#   2. Middleware observes requests before endpoint handling.
+#   3. /metrics exposes the counts as JSON.
+# ============================================================
+
+endpoint_counts = Counter()
+
+
+@app.middleware("http")
+async def count_requests(request: Request, call_next):
+    endpoint_counts[request.url.path] += 1
+    response = await call_next(request)
+    return response
+
+
+@app.get("/metrics")
+async def metrics():
+    return {
+        "endpoints": dict(endpoint_counts),
+        "total": sum(endpoint_counts.values()),
+    }
